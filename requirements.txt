@@ -1,0 +1,10 @@
+# Pinned versions the project was verified against (Python 3.13).
+numpy==2.5.5
+PyYAML==6.0.5
+mujoco==4.2.0
+glfw==2.11.1
+PyOpenGL==4.0.0
+opencv-python==5.1.0.95
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.2.0

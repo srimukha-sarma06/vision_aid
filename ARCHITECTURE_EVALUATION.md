@@ -212,6 +212,3 @@ Reduce latency by lowering the vote window for very close hits (<1 m can fire on
 - **Transparent and reflective surfaces** are unsolved by any single sensor. Redundancy (stereo + ultrasonic) is the answer.
 - **Regulatory and liability** review before any non-research deployment.
 - Decisions for you: OAK-D Pro vs RealSense (OAK has onboard inference and easier Pi integration; RealSense has a mature SDK and wider FOV on D455), chest vs head mount, and whether the phone-platform alternative (6.D) should be ruled out explicitly.
-
-
-123123123123
