@@ -1,7 +1,7 @@
 [project]
 name = "visionaid"
 version = "0.0.1"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = ["numpy", "pyyaml", "mujoco", "opencv-python", "scipy", "matplotlib"]
 
 [project.optional-dependencies]
@@ -10,3 +10,5 @@ dev = ["pytest"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# A sourced ROS 2 shell puts incompatible pytest plugins on PYTHONPATH; keep them out.
+addopts = "-p no:launch_testing -p no:launch_ros"

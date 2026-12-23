@@ -5,18 +5,28 @@ See `BUILD_PLAN.md` (turn-by-turn plan) and `ARCHITECTURE_EVALUATION.md` (design
 
 ## Setup
 
+Use any Python 3.10+ environment (a conda env or a venv), then:
+
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Test
 
 ```bash
-.venv/bin/python -m pytest
+python -m pytest
+```
+
+## Running in a shell where ROS 2 is sourced
+
+A sourced ROS 2 shell adds its Python 3.10 packages to `PYTHONPATH`, which can break pytest and other tools in a different Python.
+`pyproject.toml` already tells pytest to ignore the ROS pytest plugins. For anything else, run without ROS:
+
+```bash
+env -u PYTHONPATH -u AMENT_PREFIX_PATH python -m pytest
 ```
 
 ## Notes
 
 - MuJoCo rendering uses GLFW (`MUJOCO_GL=glfw`) and needs a desktop session. For headless runs use `xvfb-run`.
-- ROS 2 (optional, Turn 8b) lives in a separate environment; it is not part of this venv.
+- ROS 2 (optional, Turn 8b) is kept out of this environment. This machine has ROS 2 Humble (Python 3.10).

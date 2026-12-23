@@ -153,7 +153,7 @@ Each turn lists what is built, how to know it works, and what it depends on.
   - MuJoCo publishes `/clock`; nodes run with `use_sim_time`, so runs stay deterministic.
   - Launch file, RViz or Foxglove config, and rosbag2 record/replay interoperating with the existing recorder format.
   - The reflex path (fusion, ground plane, sectors, alerts, haptics) runs in one process as composable nodes with intra-process communication. Only monitoring topics cross DDS.
-  - Environment: ROS 2 runs in its own venv or container (the default conda Python 3.13 here cannot import `rclpy` from ROS Jazzy on Ubuntu 24.04, which uses Python 3.12). On the Pi, use Ubuntu 24.04 or a container.
+  - Environment: this machine has ROS 2 Humble (Ubuntu 22.04, Python 3.10), so `rclpy` cannot be imported from the Python 3.13 project environment. The ROS adapter nodes run in a separate Python 3.10 environment (the package supports Python >= 3.10; the contracts need only numpy). On the Pi, use Ubuntu with a matching ROS 2 distribution, or a container.
   - Optional later: a Gazebo (`ros_gz`) world behind the same sim adapter, for more realistic stereo and sensor noise.
 - **Accept:**
   - The same pipeline code runs from the in-process bus and from ROS 2 with identical alert outputs and depth metrics (within floating-point tolerance) on the scenario set.
