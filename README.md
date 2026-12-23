@@ -34,6 +34,24 @@ python -m visionaid.runners.preview pole stairs_down --out outputs_run/turn1
 
 Scenarios live in `visionaid/config/scenarios/`. Each preview PNG shows a top-down view, the left camera, ground-truth depth, surface labels and the hazard distance over time.
 
+## Play a scenario live in the MuJoCo viewer (needs a desktop session)
+
+```bash
+python -m visionaid.runners.viewer pole
+python -m visionaid.runners.viewer stairs_down --view first --speed 0.5 --loop
+```
+
+Views: `chase` (default), `first` (the left camera), `top` (overview). Close the window to quit; the terminal prints the nearest ground-truth hazard twice a second.
+
+## Export standalone MuJoCo XML
+
+```bash
+python -m visionaid.runners.export_xml                # all scenarios -> outputs_run/xml/
+python -m visionaid.runners.export_xml pole --out my_xml
+```
+
+The files load directly in MuJoCo (`python -m mujoco.viewer --mjcf outputs_run/xml/pole.xml`) and show the scene at t = 0. The walker, pedestrian and door motion is scripted in Python, so use the viewer runner to see it move.
+
 ## Notes
 
 - MuJoCo rendering uses GLFW (`MUJOCO_GL=glfw`) and needs a desktop session. For headless runs use `xvfb-run`.

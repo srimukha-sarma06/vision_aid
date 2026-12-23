@@ -329,3 +329,16 @@ def test_pose_and_hazards_publish_without_gl(cfg0):
     assert len(poses) == 101 and len(haz) == 31
     assert poses[-1].position[0] == pytest.approx(1.2, abs=1e-6)
     assert poses[-1].velocity == pytest.approx([1.2, 0, 0])
+
+
+# --------------------------------------------------------------- xml export
+def test_exported_xml_loads_directly_in_mujoco(tmp_path, cfg):
+    from visionaid.sim.scene_builder import export_scene_xml
+    for name in ("pole", "stairs_down", "cabinet_door", "approaching_person"):
+        scn = load_scenario(name)
+        path = export_scene_xml(scn, cfg, tmp_path / f"{name}.xml")
+        m = mujoco.MjModel.from_xml_path(str(path))                 # standalone: no Python needed
+        ref = mujoco.MjModel.from_xml_string(build_scene(scn, cfg).xml)
+        assert (m.ngeom, m.nbody, m.njnt, m.ncam, m.nmocap) == (ref.ngeom, ref.nbody, ref.njnt, ref.ncam, ref.nmocap)
+        text = path.read_text()
+        assert text.startswith("<!--") and "hazard" in text
