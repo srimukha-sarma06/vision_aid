@@ -23,6 +23,7 @@ camera:                # simulated stereo pair
   hfov_deg: 70.0
   baseline: 0.06
   rate_hz: 30
+  pitch_down_deg: 15.0   # chest camera tilted down so the floor 1.6 m ahead is visible
 
 tof:
   grid: 8
@@ -75,3 +76,22 @@ haptics:
 sim:
   physics_dt: 0.002
   seed: 0
+
+# Chest-mounted walker: oscillations added to the straight path.
+gait:
+  step_hz: 1.9
+  bounce_amp: 0.02           # vertical, metres
+  sway_amp: 0.015            # lateral, metres, at half the step frequency
+  pitch_amp_deg: 2.0
+  roll_amp_deg: 1.5
+  yaw_amp_deg: 1.5
+
+ground_truth:
+  pose_hz: 100
+  hazards_hz: 30
+  depth_hz: 30
+  hazard_cutoff: 8.0         # metres, how far ahead hazards are reported
+  ray_lateral_step: 0.02     # lane ray spacing; must be fine enough to hit a thin pole
+  ray_height_step: 0.1
+  ray_height_max: 1.9
+  dropoff_step: 0.06         # floor lower than the start floor by this much counts as a drop-off

@@ -1,0 +1,5 @@
+name: textureless_corridor
+duration: 5.0
+texture: plain
+hazards:
+  - {type: pole, id: pole_0, x: 6.5, y: 0.0}

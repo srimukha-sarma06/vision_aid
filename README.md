@@ -26,6 +26,14 @@ A sourced ROS 2 shell adds its Python 3.10 packages to `PYTHONPATH`, which can b
 env -u PYTHONPATH -u AMENT_PREFIX_PATH python -m pytest
 ```
 
+## Preview a scenario (needs a desktop session)
+
+```bash
+python -m visionaid.runners.preview pole stairs_down --out outputs_run/turn1
+```
+
+Scenarios live in `visionaid/config/scenarios/`. Each preview PNG shows a top-down view, the left camera, ground-truth depth, surface labels and the hazard distance over time.
+
 ## Notes
 
 - MuJoCo rendering uses GLFW (`MUJOCO_GL=glfw`) and needs a desktop session. For headless runs use `xvfb-run`.

@@ -1,0 +1,4 @@
+name: glass_door
+duration: 5.5
+hazards:
+  - {type: glass_door, id: glass_0, x: 7.0, half_span: 1.0}

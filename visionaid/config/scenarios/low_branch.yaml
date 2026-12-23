@@ -1,0 +1,4 @@
+name: low_branch
+duration: 4.5
+hazards:
+  - {type: low_branch, id: branch_0, x: 6.0, y: 0.0, z: 1.6}

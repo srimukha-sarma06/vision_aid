@@ -1,0 +1,4 @@
+name: curb
+duration: 4.5
+hazards:
+  - {type: curb, id: curb_0, x: 6.0, rise: 0.12}

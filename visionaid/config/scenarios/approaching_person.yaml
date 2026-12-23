@@ -1,0 +1,4 @@
+name: approaching_person
+duration: 3.8
+hazards:
+  - {type: person, id: person_0, x: 10.0, y: 0.05, speed: 1.0}

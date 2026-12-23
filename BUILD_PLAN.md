@@ -1,6 +1,6 @@
 # VisionAid — Turn-Based Build Plan (Scenario A, stereo + ToF + IMU, optional VIO, detector-ready)
 
-**Status: Turn 0 complete (12 tests passing).** Note: `scene/dropoffs` was merged into `scene/obstacles` (each obstacle has a `kind`). Each "turn" is one working session: build one component, test it in isolation, and stop at a review gate before continuing.
+**Status: Turns 0 and 1 complete (46 tests passing).** Note: `scene/dropoffs` was merged into `scene/obstacles` (each obstacle has a `kind`). Each "turn" is one working session: build one component, test it in isolation, and stop at a review gate before continuing.
 
 **Key design decision:** the core system has no neural-network detector. Obstacle avoidance and object description are geometric and depth-based. A detector (YOLO or any other) can be added later through a defined plug-in slot without changing any existing component.
 

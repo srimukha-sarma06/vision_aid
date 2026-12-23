@@ -1,0 +1,4 @@
+name: stairs_down
+duration: 4.5
+hazards:
+  - {type: stairs_down, id: stairs_0, x: 6.0, steps: 4, tread: 0.30, rise: 0.17}

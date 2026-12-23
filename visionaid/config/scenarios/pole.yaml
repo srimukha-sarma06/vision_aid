@@ -1,0 +1,4 @@
+name: pole
+duration: 4.5
+hazards:
+  - {type: pole, id: pole_0, x: 6.0, y: 0.1}

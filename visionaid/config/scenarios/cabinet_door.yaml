@@ -1,0 +1,4 @@
+name: cabinet_door
+duration: 3.8
+hazards:
+  - {type: cabinet_door, id: cabinet_0, x: 5.0, t_open: 1.5, open_duration: 1.2}
