@@ -1,0 +1,77 @@
+# Default configuration. Override per scenario / run with a YAML file or a dict.
+# Units: metres, seconds, radians unless the key says otherwise.
+
+bus:
+  latency: {}          # per-topic simulated delivery latency in seconds, e.g. {"depth/stereo": 0.03}
+
+modules:               # switch optional components on/off for ablations
+  stereo: true
+  tof: true
+  ultrasonic: true
+  vio: false
+  detector: false      # plug-in slot, off in the core
+
+body:
+  height_user: 1.75
+  camera_height: 1.3
+  half_width: 0.25
+  walk_speed_max: 1.4
+
+camera:                # simulated stereo pair
+  width: 320
+  height: 200
+  hfov_deg: 70.0
+  baseline: 0.06
+  rate_hz: 30
+
+tof:
+  grid: 8
+  fov_deg: 45.0
+  max_range: 4.0
+  rate_hz: 15
+  noise_frac: 0.05     # 1-sigma as a fraction of range
+
+ultrasonic:
+  max_range: 4.0
+  rate_hz: 20
+
+imu:
+  rate_hz: 400
+
+# Lane mapping: only obstacles inside a lane along the direction of motion count.
+lane:
+  heading_source: velocity     # velocity | camera
+  half_width: 0.45             # body half-width 0.25 + margin 0.20
+  flare_per_m: 0.03            # extra half-width per metre of range (heading error)
+  height_bands:                # [z_min, z_max] metres above the floor
+    foot: [0.05, 0.40]
+    torso: [0.40, 1.20]
+    head: [1.20, 2.00]
+
+# View distances. danger = v*(t_latency + t_react) + v^2/(2*decel) + margin  (about 2.0 m at 1.4 m/s)
+view:
+  t_latency: 0.15
+  t_react: 0.40
+  decel: 1.5
+  margin: 0.6
+  caution_extra_s: 1.0         # caution = danger + this many seconds of walking
+  obstacle_lookahead: 5.0
+  dropoff_lookahead: 4.0
+  depth_eval_cutoff: 6.0
+
+reflex:
+  vote_window: 3
+  vote_required: 2
+  close_fastpath: 1.0          # hits closer than this skip the vote
+  percentile: 5
+
+haptics:
+  channels: [L, C, R, UP]
+  lra_latency_s: 0.015
+  lra_time_constant_s: 0.015
+  min_felt_amplitude: 0.1
+  min_felt_duration_s: 0.025
+
+sim:
+  physics_dt: 0.002
+  seed: 0
