@@ -50,9 +50,8 @@ The slot is defined in Turn 0, long before any detector exists.
 | AlertEngine | `reflex/sectors`, `state/pose` | `alert/level` |
 | ObstacleClusterer + GeometricDescriber | `scene/obstacles`, `state/pose` | `scene/objects` |
 | ObjectTracker (geometry-based) | `scene/objects` | `scene/objects` (with stable ids, closing speed) |
-| Arbiter | `alert/level`, `scene/objects` | `out/haptic`, `out/audio` |
+| HapticArbiter | `alert/level`, `scene/objects` | `out/haptic` |
 | HapticBackend (actuator model or DRV2605L) | `out/haptic` | `felt/haptic` |
-| AudioBackend (log or TTS) | `out/audio` | `felt/audio` |
 | *Detector (plug-in, later)* | `sensor/stereo` (left), `gt/labels` (oracle only) | `det/boxes` |
 | *Enricher (plug-in, later)* | `det/boxes`, `scene/objects`, `depth/fused` | `scene/objects` (class names added) |
 | Evaluator | `gt/*`, any pipeline topic | metrics files, plots |
@@ -73,7 +72,7 @@ visionaid/
                   describer.py, object_tracker.py, arbiter.py
   plugins/        detector/ (base.py, null.py; oracle.py and yolo.py added later),
                   enricher.py
-  outputs/        haptic_model.py, haptic_hw.py (later), audio.py
+  outputs/        haptic_model.py, haptic_hw.py (later)
   eval/           depth_metrics.py, vio_metrics.py, alert_metrics.py, object_metrics.py,
                   plots.py, report.py
   runners/        run_sim.py, run_replay.py, run_batch.py
@@ -81,6 +80,8 @@ visionaid/
 ```
 
 ## 4b. Decisions recorded (user answers + derived parameters)
+
+- **Outputs: haptic motors only.** There is no audio or speech in the core. Object information is encoded as haptic patterns. An audio output could be added later as an optional plug-in, like the detector, but it is not planned.
 
 - **Pace:** stop after every turn. Each turn ends in a git commit.
 - **Setup:** package `visionaid` in this folder, conda Python 3.13, pytest, `git init`. ROS 2 uses a separate environment later.
@@ -166,9 +167,9 @@ Each turn lists what is built, how to know it works, and what it depends on.
   - Cluster obstacle points into objects (connected components on the depth grid or a voxel grid, with minimum size and persistence rules).
   - Describe each cluster geometrically: `pole-like` (thin and tall), `wall` (wide and flat), `overhead` (head-height band), `step-down`, `step-up`, `low obstacle`, and `moving` (motion after ego-motion correction, when VIO is on).
   - Geometry-based tracker with stable ids and closing speed.
-  - Speech/earcon messages from `ObjectReport`s ("obstacle ahead left, 2 metres, pole-like"), rate-limited and not repeated for unchanged objects.
-  - Priority arbiter: reflex haptics and earcons preempt speech.
-- **Accept:** against ground-truth object labels, cluster recall and precision, geometric-kind accuracy, and distance error are reported by `object_metrics`; speech is rate-limited; reflex alerts are unaffected by whether the describer is running.
+  - Haptic cues for objects from `ObjectReport`s: a small, learnable pattern vocabulary (for example overhead = UP motor, step-up and moving = distinct rhythms), rate-limited and not repeated for unchanged objects.
+  - Haptic arbiter: reflex alerts always preempt object cues; when motors conflict, the nearest or highest-level hazard wins.
+- **Accept:** against ground-truth object labels, cluster recall and precision, geometric-kind accuracy, and distance error are reported by `object_metrics`; object cues are rate-limited and distinguishable; reflex alerts are unaffected by whether the describer is running.
 - **Depends on:** Turns 5, 6 and 8.
 
 ### Turn 10 — VIO (standalone)
@@ -209,7 +210,7 @@ Each turn lists what is built, how to know it works, and what it depends on.
 | 4 | Ground-truth vs measured depth evaluation for stereo |
 | 8 | Scenario A without VIO, end to end, with metrics |
 | 8b | Same pipeline runs over ROS 2 with RViz and rosbag2 (optional) |
-| 9 | Depth-only object description and speech |
+| 9 | Depth-only object description, expressed as haptic cues |
 | 11 | Scenario A with VIO and the temporal map |
 | 12 | Full ablation report (A, A+VIO, B) |
 | 13 | Running on real hardware |

@@ -151,15 +151,10 @@ class ObjectList(Msg):
 class MotorCommand(Msg):
     channel: str                # L | C | R | UP
     intensity: float            # 0..1
-    pattern: str                # off | slow_pulse | fast_pulse | dropoff | sensor_lost
-
-
-@dataclass(kw_only=True)
-class AudioCommand(Msg):
-    kind: str                   # earcon | speech
-    text: str = ""
-    pan: float = 0.0            # -1 left .. +1 right
-    priority: int = 0
+    # pattern vocabulary (the only user-facing output channel is haptic):
+    #   off | slow_pulse | fast_pulse | dropoff | sensor_lost
+    #   | overhead | step_up | moving      (object cues, added in Turn 9)
+    pattern: str
 
 
 @dataclass(kw_only=True)

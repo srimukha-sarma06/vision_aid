@@ -33,7 +33,6 @@ DET_BOXES = "det/boxes"
 
 # outputs
 OUT_HAPTIC = "out/haptic"
-OUT_AUDIO = "out/audio"
 FELT_HAPTIC = "felt/haptic"
 
 TOPIC_TYPES = {
@@ -56,6 +55,5 @@ TOPIC_TYPES = {
     SCENE_OBJECTS: m.ObjectList,
     DET_BOXES: m.DetectionBox,
     OUT_HAPTIC: m.MotorCommand,
-    OUT_AUDIO: m.AudioCommand,
     FELT_HAPTIC: m.FeltHaptic,
 }
